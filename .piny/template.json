@@ -4,5 +4,6 @@
   "line": "A neighbourhood café: one calm picture, a short menu and Book a table",
   "order": 60,
   "thumbnail": ".piny/thumbnail.webp",
-  "preview": ".piny/preview.webp"
+  "preview": ".piny/preview.webp",
+  "demo": "https://morning-table.piny.cloud/"
 }
