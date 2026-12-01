@@ -1,4 +1,9 @@
 ---
+/**
+ * A page from EmDash's pages collection: its title and its blocks. In EmDash's Edit mode the title is changed where it
+ * stands; the blocks' words and photos live inside the page's one blocks field, so a click on them opens that field in
+ * the admin.
+ */
 import type { ContentEntry } from "emdash";
 import type { Page } from "../../emdash-env";
 import MarketingBlocks from "./MarketingBlocks.astro";
@@ -21,9 +26,7 @@ const hasHero = blocks.some((block) => block._type === "marketing_hero");
 		<>
 			{!hasHero && (
 				<header class="wrap pt-opening">
-					<h1 class="headline max-w-title" {...titleEdit}>
-						{title}
-					</h1>
+					<h1 class="headline max-w-title" {...titleEdit}>{title}</h1>
 				</header>
 			)}
 			<div data-blocks class="flex flex-col" {...page.edit.content}>
@@ -32,7 +35,7 @@ const hasHero = blocks.some((block) => block._type === "marketing_hero");
 		</>
 	) : (
 		<section class="wrap empty-state">
-			<h1 class="headline">{title}</h1>
+			<h1 class="headline" {...titleEdit}>{title}</h1>
 			{Astro.locals.user && (
 				<>
 					<p class="lead">This page has no blocks yet. Add some in the editor, then publish.</p>

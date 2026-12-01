@@ -13,14 +13,16 @@ It needs Node 22 or later and pnpm. On Cloudflare it uses a D1 database (`DB`) a
 
 ## Photos
 
-They are linked from their sources and never copied into this repository. Every page credits them in its footer.
+The site's own copies are kept in the repository, each at the width its largest place needs, and every page credits them in its footer. The pages' photos are in `seed/media`: the seed brings them into the site's media library (R2, and the local copy of it in development), so an editor can replace any of them in the admin, and the pages draw them through EmDash's `<Image>` at the sizes each place needs. Each `$media` entry in `seed/seed.json` names its file by the repository's raw address at the commit that added it, since EmDash only downloads seeded media from a public address. The preview home in `src/pages/index.astro` is written in the page itself, not EmDash content, so it draws the same photos from `src/assets/home` through `astro:assets`, which serves them as WebP at the widths the page needs.
 
-- The home's hero, first of three; the About page: [Keghan Crossland](https://unsplash.com/@keghancphoto) on Unsplash, [Unsplash License](https://unsplash.com/license), linked from [its page](https://unsplash.com/photos/modern-coffee-shop-interior-with-curved-counter-ZZxmc66SjfM), not copied.
-- The home's hero, second; the About and Visit pages: [Aleksandra Dementeva](https://unsplash.com/@alexphotogram) on Unsplash, [Unsplash License](https://unsplash.com/license), linked from [its page](https://unsplash.com/photos/long-wooden-table-with-chairs-in-a-modern-room-K8fPaxVDJyU), not copied.
-- The home's hero, third; the Menu page: [Joe Hepburn](https://unsplash.com/@thatjoebloke) on Unsplash, [Unsplash License](https://unsplash.com/license), linked from [its page](https://unsplash.com/photos/cup-of-cappuccino-EcWFOYOpkpY), not copied.
-- The home's bakery band; the Bakery page: [Conor Brown](https://unsplash.com/@commonboxturtle) on Unsplash, [Unsplash License](https://unsplash.com/license), linked from [its page](https://unsplash.com/photos/a-bunch-of-croissants-that-are-on-a-table-sqkXyyj4WdE), not copied.
+- The home's hero, first of three; the About page: [Keghan Crossland](https://unsplash.com/@keghancphoto) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/modern-coffee-shop-interior-with-curved-counter-ZZxmc66SjfM), kept as `seed/media/morning-table-counter.jpg` and `src/assets/home/morning-table-counter.jpg`.
+- The home's hero, second; the About and Visit pages: [Aleksandra Dementeva](https://unsplash.com/@alexphotogram) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/long-wooden-table-with-chairs-in-a-modern-room-K8fPaxVDJyU), kept as `seed/media/morning-table-table.jpg` and `src/assets/home/morning-table-table.jpg`.
+- The home's hero, third; the Menu page: [Joe Hepburn](https://unsplash.com/@thatjoebloke) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/cup-of-cappuccino-EcWFOYOpkpY), kept as `seed/media/morning-table-cappuccino.jpg` and `src/assets/home/morning-table-cappuccino.jpg`.
+- The home's bakery band; the Bakery page: [Conor Brown](https://unsplash.com/@commonboxturtle) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/a-bunch-of-croissants-that-are-on-a-table-sqkXyyj4WdE), kept as `seed/media/morning-table-croissants.jpg` and `src/assets/home/morning-table-croissants.jpg`.
 
 The footer's credits for the other pages come from `src/utils/credits.ts`; keep it in step with the seed's photos.
+
+With EmDash's Edit mode turned on, a page's title is changed in place; its blocks' words and photos are kept in the page's one blocks field, so a click on them opens that field in the admin.
 
 ## Styling
 

@@ -692,9 +692,10 @@
 							"secondary_cta_url": "/menu",
 							"image": {
 								"$media": {
-									"url": "https://images.unsplash.com/photo-1567880905822-56f8e06fe630?w=1600&q=80&fm=jpg&fit=max",
+									"url": "https://raw.githubusercontent.com/pinylabs/morning-table/1c318c0f575cdd6fd1d67fa30c0b2e7076053035/seed/media/morning-table-counter.jpg",
 									"alt": "The café in morning light, a curved counter",
-									"filename": "morning-table-counter.jpg"
+									"filename": "morning-table-counter.jpg",
+									"libraryCaption": "Keghan Crossland, Unsplash"
 								}
 							},
 							"image_caption": "Open every day · 7 am to 3 pm",
@@ -714,9 +715,10 @@
 							"cta_url": "/menu",
 							"image": {
 								"$media": {
-									"url": "https://images.unsplash.com/photo-1577968897966-3d4325b36b61?w=1600&q=80&fm=jpg&fit=max",
+									"url": "https://raw.githubusercontent.com/pinylabs/morning-table/1c318c0f575cdd6fd1d67fa30c0b2e7076053035/seed/media/morning-table-cappuccino.jpg",
 									"alt": "A cappuccino on a wooden table",
-									"filename": "morning-table-cappuccino.jpg"
+									"filename": "morning-table-cappuccino.jpg",
+									"libraryCaption": "Joe Hepburn, Unsplash"
 								}
 							},
 							"image_caption": "Flat white · 5.0"
@@ -734,9 +736,10 @@
 							"cta_url": "/bakery",
 							"image": {
 								"$media": {
-									"url": "https://images.unsplash.com/photo-1623334044303-241021148842?w=1600&q=80&fm=jpg&fit=max",
+									"url": "https://raw.githubusercontent.com/pinylabs/morning-table/1c318c0f575cdd6fd1d67fa30c0b2e7076053035/seed/media/morning-table-croissants.jpg",
 									"alt": "Croissants on the bakery table",
-									"filename": "morning-table-croissants.jpg"
+									"filename": "morning-table-croissants.jpg",
+									"libraryCaption": "Conor Brown, Unsplash"
 								}
 							},
 							"image_caption": "Bread from 7 · Pastry until sold out",
@@ -753,9 +756,10 @@
 							"secondary_cta_url": "/visit",
 							"image": {
 								"$media": {
-									"url": "https://images.unsplash.com/photo-1778085256733-41ffea6f8898?w=1600&q=80&fm=jpg&fit=max",
+									"url": "https://raw.githubusercontent.com/pinylabs/morning-table/1c318c0f575cdd6fd1d67fa30c0b2e7076053035/seed/media/morning-table-table.jpg",
 									"alt": "A long wooden table by the window",
-									"filename": "morning-table-table.jpg"
+									"filename": "morning-table-table.jpg",
+									"libraryCaption": "Aleksandra Dementeva, Unsplash"
 								}
 							},
 							"primary_cta_label": "Book a table",
@@ -779,9 +783,10 @@
 							"subheadline": "A short menu that changes with the bakery. Coffee from one roaster, milk from one farm.",
 							"image": {
 								"$media": {
-									"url": "https://images.unsplash.com/photo-1577968897966-3d4325b36b61?w=1600&q=80&fm=jpg&fit=max",
+									"url": "https://raw.githubusercontent.com/pinylabs/morning-table/1c318c0f575cdd6fd1d67fa30c0b2e7076053035/seed/media/morning-table-cappuccino.jpg",
 									"alt": "A cappuccino on a wooden table",
-									"filename": "morning-table-cappuccino.jpg"
+									"filename": "morning-table-cappuccino.jpg",
+									"libraryCaption": "Joe Hepburn, Unsplash"
 								}
 							},
 							"image_caption": "Coffee from one roaster",
@@ -848,9 +853,10 @@
 							"subheadline": "The ovens are on at four. What sells out is gone until tomorrow, and the board by the door says what is left.",
 							"image": {
 								"$media": {
-									"url": "https://images.unsplash.com/photo-1623334044303-241021148842?w=1600&q=80&fm=jpg&fit=max",
+									"url": "https://raw.githubusercontent.com/pinylabs/morning-table/1c318c0f575cdd6fd1d67fa30c0b2e7076053035/seed/media/morning-table-croissants.jpg",
 									"alt": "Croissants on the bakery table",
-									"filename": "morning-table-croissants.jpg"
+									"filename": "morning-table-croissants.jpg",
+									"libraryCaption": "Conor Brown, Unsplash"
 								}
 							},
 							"image_caption": "Bread from 7 · Pastry until sold out",
@@ -895,9 +901,10 @@
 							"subheadline": "Morning Table is a neighbourhood café on the corner by the park, open every morning from seven.",
 							"image": {
 								"$media": {
-									"url": "https://images.unsplash.com/photo-1778085256733-41ffea6f8898?w=1600&q=80&fm=jpg&fit=max",
+									"url": "https://raw.githubusercontent.com/pinylabs/morning-table/1c318c0f575cdd6fd1d67fa30c0b2e7076053035/seed/media/morning-table-table.jpg",
 									"alt": "A long wooden table by the window",
-									"filename": "morning-table-table.jpg"
+									"filename": "morning-table-table.jpg",
+									"libraryCaption": "Aleksandra Dementeva, Unsplash"
 								}
 							}
 						},
@@ -913,9 +920,10 @@
 							"cta_url": "/visit",
 							"image": {
 								"$media": {
-									"url": "https://images.unsplash.com/photo-1567880905822-56f8e06fe630?w=1600&q=80&fm=jpg&fit=max",
+									"url": "https://raw.githubusercontent.com/pinylabs/morning-table/1c318c0f575cdd6fd1d67fa30c0b2e7076053035/seed/media/morning-table-counter.jpg",
 									"alt": "The café in morning light, a curved counter",
-									"filename": "morning-table-counter.jpg"
+									"filename": "morning-table-counter.jpg",
+									"libraryCaption": "Keghan Crossland, Unsplash"
 								}
 							},
 							"image_first": true
@@ -938,9 +946,10 @@
 							"subheadline": "The corner by the park · Monday to Sunday, 7 am to 3 pm. Walk-ins welcome; tables for six or more, book ahead.",
 							"image": {
 								"$media": {
-									"url": "https://images.unsplash.com/photo-1778085256733-41ffea6f8898?w=1600&q=80&fm=jpg&fit=max",
+									"url": "https://raw.githubusercontent.com/pinylabs/morning-table/1c318c0f575cdd6fd1d67fa30c0b2e7076053035/seed/media/morning-table-table.jpg",
 									"alt": "A long wooden table by the window",
-									"filename": "morning-table-table.jpg"
+									"filename": "morning-table-table.jpg",
+									"libraryCaption": "Aleksandra Dementeva, Unsplash"
 								}
 							},
 							"image_caption": "Open every day · 7 am to 3 pm",
