@@ -4,6 +4,8 @@ import { getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import { resolveSiteIdentity } from "../utils/site";
+import EmDashMark from "../components/EmDashMark.astro";
+import PiniesFaces from "../components/PiniesFaces.astro";
 import PinyStudio from "../components/PinyStudio.astro";
 import { photoCredits } from "../utils/credits";
 import "../styles/global.css";
@@ -323,7 +325,16 @@ const year = new Date().getFullYear();
 						))
 					}.
 					</p>
-					<p>Made by the Pinies in <PinyStudio markSize="size-4" /></p>
+					<div class="flex items-end gap-3 max-md:flex-col max-md:items-start">
+						<PiniesFaces size={40} id="footer-pinies" />
+						<p>
+							Made by the Pinies in <PinyStudio markSize="size-4" />, on <a
+								href="https://emdashcms.com/"
+								class="whitespace-nowrap underline decoration-tertiary-600 underline-offset-3 transition-colors hover:decoration-current dark:decoration-neutral-600 dark:hover:decoration-current"
+								><EmDashMark class="me-1 inline-block size-4 align-middle" id="footer-emdash" />EmDash</a
+							>.
+						</p>
+					</div>
 				</div>
 			</div>
 		</footer>

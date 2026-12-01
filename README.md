@@ -28,6 +28,10 @@ With EmDash's Edit mode turned on, a page's title is changed in place; its block
 
 Tailwind CSS 4. The design tokens (colours, fonts, type scale, spacing, widths, radii) are in `src/styles/theme.css`, the one file to edit to retheme the site; `src/styles/global.css` holds the dark variant, the base styles and the few components. Motion is calm and stops under `prefers-reduced-motion`.
 
+## The footer
+
+Every footer shows the five Pinies who made the site, left to right: Sara the Designer with the pencil, Kai the Developer with the laptop, Your Innie with the golden key, a little larger in the middle, Lee who checks with the magnifying glass, and Mia the Reviewer with the lightbulb (`src/components/PiniesFaces.astro`). On the home they play one of four entrances when they come into view. Beside them, "Made by the Pinies in Piny Studio, on EmDash." links Piny Studio with its mark and [EmDash](https://emdashcms.com/) with EmDash's mark (`src/components/EmDashMark.astro`, the `LogoIcon` of `@emdash-cms/admin` 1.4.0, MIT, Copyright 2026 Cloudflare Inc.).
+
 ## Licence
 
 MIT. The Piny Studio mark in `public/brand/` is Piny's and isn't covered by the MIT licence. Built on EmDash's `marketing-cloudflare` template, MIT, Copyright 2026 Cloudflare Inc.; its notice is kept in [LICENSE](LICENSE). Made by the Pinies in [Piny](https://piny.studio/home/).

@@ -359,7 +359,8 @@
 		}
 	}
 
-	/* The Pinies' entrances, the public site's four, played once when their row comes into view. */
+	/* The Pinies' entrances, the public site's four, played once when a row that has them (`data-entrance-row`) comes
+	   into view. A row without them, as in the inner pages' footer, simply stands there. */
 	.pinies[data-entrance] .face {
 		animation-duration: 0.9s;
 		animation-fill-mode: both;
@@ -391,7 +392,7 @@
 		animation-fill-mode: both, none;
 	}
 
-	.pinies:not([data-entrance]):not([data-shown]) .face {
+	.pinies[data-entrance-row]:not([data-entrance]):not([data-shown]) .face {
 		opacity: 0;
 	}
 
