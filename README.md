@@ -4,6 +4,12 @@
 
 A calm, photo-led EmDash site for a neighbourhood café: one picture, a short menu and Book a table.
 
+![Morning Table's home page](.piny/preview.webp)
+
+## Demo
+
+The live demo: [morning-table.piny.cloud](https://morning-table.piny.cloud/).
+
 ## Start it
 
 - **In Piny:** pick it in the Templates tab.
