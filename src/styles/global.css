@@ -193,7 +193,7 @@
 
 	/* The home's small capitals: "Bread from 7 · Pastry until sold out" */
 	.eyebrow {
-		@apply inline-block font-sans text-label/label font-medium tracking-label text-secondary-600 uppercase dark:text-secondary-400;
+		@apply inline-block font-sans text-label/label font-medium tracking-label text-secondary-800 uppercase dark:text-secondary-400;
 	}
 
 	/* Serif display words; set a size with text-* */
