@@ -351,11 +351,12 @@
 			animation-range: entry 0% cover 50%;
 		}
 
-		/* Words and dishes fade in as they scroll into view */
+		/* Words and dishes fade in as they scroll into view, done in the first third of their entry so that words at the
+		   fold are not left half-faded */
 		.fade {
 			animation: fade linear both;
 			animation-timeline: view();
-			animation-range: entry 0% entry 90%;
+			animation-range: entry 0% entry 30%;
 		}
 	}
 
