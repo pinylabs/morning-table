@@ -1,4 +1,5 @@
 ---
+import { Font } from "astro:assets";
 import { Icon } from "astro-iconset/components";
 import { getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
@@ -88,11 +89,8 @@ const year = new Date().getFullYear();
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{fullTitle}</title>
 		<EmDashHead page={pageCtx} />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400..600;1,400..600&family=Karla:wght@400..600&display=swap"
-		/>
+		<Font cssVariable="--font-cormorant-garamond" preload={[{ style: "normal" }]} />
+		<Font cssVariable="--font-karla" />
 		<script is:inline>
 			// Apply an explicit theme choice immediately to prevent flash.
 			// With no cookie, color-scheme: light dark follows the OS.

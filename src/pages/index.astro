@@ -1,4 +1,5 @@
 ---
+import { Font } from "astro:assets";
 // The preview home, from its accepted design. The full template is being built by the Pinies;
 // until then this page is the theme's home and the rest of the site is EmDash's own template.
 // Its photos are the site's own files in src/assets/home, sized and served as WebP by astro:assets; the classes size
@@ -21,8 +22,8 @@ const heroWidths = [800, 1200, 1600, 2400];
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Morning Table — a neighbourhood café</title>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400..600;1,400..600&family=Karla:wght@400..600&display=swap">
+<Font cssVariable="--font-cormorant-garamond" preload={[{ style: "normal" }]} />
+<Font cssVariable="--font-karla" />
 </head>
 <body class="home overflow-x-clip leading-natural">
 <!-- The signature: stillness. One full-bleed picture, slowly changing as the morning goes, small words, one action. -->

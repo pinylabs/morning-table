@@ -35,3 +35,5 @@ Every footer shows the five Pinies who made the site, left to right: Sara the De
 ## Licence
 
 MIT. The Piny Studio mark in `public/brand/` is Piny's and isn't covered by the MIT licence. Built on EmDash's `marketing-cloudflare` template, MIT, Copyright 2026 Cloudflare Inc.; its notice is kept in [LICENSE](LICENSE). Made by the Pinies in [Piny](https://piny.studio/).
+
+The fonts, Cormorant Garamond and Karla, come from their Fontsource packages, installed from the lockfile, and Astro serves them from the site itself: no font service is asked. Each is under the SIL Open Font License 1.1, which its package holds.

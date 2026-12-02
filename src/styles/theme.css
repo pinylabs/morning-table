@@ -96,8 +96,8 @@
 	--color-neutral-950: #0f1612; /* sunken at night */
 
 	/* Fonts */
-	--font-sans: "Karla", system-ui, sans-serif;
-	--font-serif: "Cormorant Garamond", Georgia, serif;
+	--font-sans: var(--font-karla);
+	--font-serif: var(--font-cormorant-garamond);
 
 	/* Type scale: the template's own sizes; Tailwind's default scale is off */
 	--text-*: initial;

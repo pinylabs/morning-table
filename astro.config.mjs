@@ -3,7 +3,7 @@ import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 import { d1, r2 } from "@emdash-cms/cloudflare";
 import icon from "astro-iconset";
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 import emdash from "emdash/astro";
 
 // The home page draws the seed's photos through astro:assets. `compile` makes WebP at build time with Sharp for any
@@ -12,6 +12,36 @@ import emdash from "emdash/astro";
 // place needs. `cloudflare-binding`, the default, would resize them on the server, but its `/_image` route cannot
 // load the original on a site that Piny publishes, so every photo there would be broken.
 export default defineConfig({
+	// The fonts are the @fontsource files that the lockfile installs, served from the site itself through Astro's fonts
+	// option: no request to a font service, the first face preloaded, and fallbacks whose metrics match, so text does not move
+	// when a face arrives. Each family keeps its licence, the SIL Open Font License; see the README.
+	fonts: [
+		{
+			provider: fontProviders.local(),
+			name: "Cormorant Garamond",
+			cssVariable: "--font-cormorant-garamond",
+			fallbacks: ["serif"],
+			display: "swap",
+			options: {
+				variants: [
+					{ src: ["@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2"], weight: "400 600", style: "normal" },
+					{ src: ["@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-italic.woff2"], weight: "400 600", style: "italic" },
+				],
+			},
+		},
+		{
+			provider: fontProviders.local(),
+			name: "Karla",
+			cssVariable: "--font-karla",
+			fallbacks: ["sans-serif"],
+			display: "swap",
+			options: {
+				variants: [
+					{ src: ["@fontsource-variable/karla/files/karla-latin-wght-normal.woff2"], weight: "400 600", style: "normal" },
+				],
+			},
+		},
+	],
 	output: "server",
 	adapter: cloudflare({ imageService: "compile" }),
 	image: {
