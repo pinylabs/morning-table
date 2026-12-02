@@ -17,6 +17,22 @@ The live demo: [morning-table.piny.cloud](https://morning-table.piny.cloud/).
 
 It needs Node 22 or later and pnpm. On Cloudflare it uses a D1 database (`DB`) and an R2 bucket (`MEDIA`), as EmDash's Cloudflare templates do.
 
+## Build and deploy it
+
+It runs on Cloudflare Workers and keeps its content in Cloudflare's services, named in `wrangler.jsonc`: a D1 database (`DB`) and an R2 bucket for media (`MEDIA`). To put it on your own Cloudflare account:
+
+1. Sign in with Wrangler: `pnpm exec wrangler login`.
+2. Make the database and the bucket, and put the database's id that Wrangler prints into `wrangler.jsonc`, as its `database_id`:
+
+   ```sh
+   pnpm exec wrangler d1 create morning-table
+   pnpm exec wrangler r2 bucket create morning-table-media
+   ```
+
+3. Build and deploy: `pnpm run deploy`, which runs `astro build` and then `wrangler deploy`.
+
+Then open `/_emdash/admin` on the deployed site to set it up. Cloudflare's [Astro guide](https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/) and Wrangler's [commands](https://developers.cloudflare.com/workers/wrangler/commands/) say more.
+
 ## Photos
 
 The site's own copies are kept in the repository, each at the width its largest place needs, and every page credits them in its footer. The pages' photos are in `seed/media`: the seed brings them into the site's media library (R2, and the local copy of it in development), so an editor can replace any of them in the admin, and the pages draw them through EmDash's `<Image>` at the sizes each place needs. Each `$media` entry in `seed/seed.json` names its file by the repository's raw address at the commit that added it, since EmDash only downloads seeded media from a public address. The preview home in `src/pages/index.astro` is written in the page itself, not EmDash content, so it draws the same photos from `src/assets/home` through `astro:assets`, which serves them as WebP at the widths the page needs.
