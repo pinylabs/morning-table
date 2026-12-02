@@ -39,6 +39,10 @@
 	--focus-ring: --value(--color-*);
 }
 
+/* A photo served in two formats sits in a <picture>, which takes no part in the layout: the photo inside it is
+   sized and placed as it would be on its own. */
+picture { display: contents; }
+
 @layer base {
 	:root {
 		color-scheme: light dark;
