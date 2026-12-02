@@ -22,6 +22,13 @@ const heroWidths = [800, 1200, 1600, 2400];
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Morning Table — a neighbourhood café</title>
+<meta name="description" content="A neighbourhood café: one calm picture, a short menu and Book a table">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Morning Table — a neighbourhood café">
+<meta property="og:description" content="A neighbourhood café: one calm picture, a short menu and Book a table">
+<meta property="og:image" content={new URL("/share.jpg", Astro.url).href}>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href={new URL("/", Astro.url).href}>
 <Font cssVariable="--font-cormorant-garamond" preload={[{ style: "normal" }]} />
 <Font cssVariable="--font-karla" />
 </head>

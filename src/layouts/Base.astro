@@ -71,7 +71,8 @@ const pageCtx = createPublicPageContext({
 	pageTitle: pageTitle ?? title ?? siteTitle,
 	description: description || siteTagline || undefined,
 	canonical: canonical ?? `${Astro.url.origin}${Astro.url.pathname}`,
-	image,
+	// A page with no picture of its own is shared with the template's, a picture of its home page.
+	image: image ?? new URL("/share.jpg", Astro.url).href,
 	content,
 	seo: { ogImage: image, robots },
 	siteName: siteTitle,
