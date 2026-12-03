@@ -115,7 +115,5 @@ export default defineConfig({
 			storage: r2({ binding: "MEDIA" }),
 		}),
 	],
-	// The webfonts, Cormorant Garamond and Karla, come from the Google Fonts
-	// link in src/layouts/Base.astro and src/pages/index.astro.
 	devToolbar: { enabled: false },
 });
