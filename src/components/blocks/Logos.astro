@@ -52,13 +52,15 @@ const { anchor_id, headline, logos } = value;
 </section>
 
 <script>
-	for (const toggle of document.querySelectorAll<HTMLButtonElement>(".marquee-toggle")) {
-		const marquee = toggle.parentElement?.querySelector<HTMLElement>(".marquee");
-		if (!marquee) continue;
-		toggle.addEventListener("click", () => {
-			const paused = toggle.getAttribute("aria-pressed") !== "true";
-			toggle.setAttribute("aria-pressed", String(paused));
-			marquee.toggleAttribute("data-paused", paused);
-		});
-	}
+	document.addEventListener("astro:page-load", () => {
+		for (const toggle of document.querySelectorAll<HTMLButtonElement>(".marquee-toggle")) {
+			const marquee = toggle.parentElement?.querySelector<HTMLElement>(".marquee");
+			if (!marquee) continue;
+			toggle.addEventListener("click", () => {
+				const paused = toggle.getAttribute("aria-pressed") !== "true";
+				toggle.setAttribute("aria-pressed", String(paused));
+				marquee.toggleAttribute("data-paused", paused);
+			});
+		}
+	});
 </script>

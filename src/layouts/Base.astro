@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import { Font } from "astro:assets";
 import { Icon } from "astro-iconset/components";
 import { getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
@@ -96,15 +97,18 @@ const year = new Date().getFullYear();
 		<script is:inline>
 			// Apply an explicit theme choice immediately to prevent flash.
 			// With no cookie, color-scheme: light dark follows the OS.
-			(function () {
+			function applyTheme() {
 				var c = document.cookie;
 				var i = c.indexOf("theme=");
 				var theme = i >= 0 ? c.slice(i + 6).split(";")[0] : null;
 				if (theme === "dark" || theme === "light") {
 					document.documentElement.classList.add(theme);
 				}
-			})();
+			}
+			applyTheme();
+			document.addEventListener("astro:after-swap", applyTheme);
 		</script>
+		<ClientRouter />
 	</head>
 	<body class="flex min-h-screen flex-col leading-copy">
 		<EmDashBodyStart page={pageCtx} />
@@ -155,6 +159,7 @@ const year = new Date().getFullYear();
 						isLoggedIn && (
 							<a
 								href="/_emdash/admin"
+								data-astro-reload
 								class="px-1.5 text-tag opacity-70 transition-opacity hover:opacity-100 max-tablet:hidden"
 							>
 								Admin
@@ -210,6 +215,7 @@ const year = new Date().getFullYear();
 							{isLoggedIn && (
 								<a
 									href="/_emdash/admin"
+									data-astro-reload
 									class="flex min-h-13 items-center text-small text-neutral-300 transition-colors hover:text-secondary-600 dark:text-neutral-200 dark:hover:text-secondary-400"
 								>
 									Admin
@@ -337,7 +343,7 @@ const year = new Date().getFullYear();
 		<script>
 			// Theme switcher
 			const THEME_REGEX = /theme=([^;]+)/;
-			const themeBtns =
+			const themeBtns = () =>
 				document.querySelectorAll<HTMLButtonElement>("button[data-theme]");
 			const root = document.documentElement;
 
@@ -355,7 +361,7 @@ const year = new Date().getFullYear();
 			}
 
 			function updateActiveBtn(theme: string) {
-				themeBtns.forEach((btn) => {
+				themeBtns().forEach((btn) => {
 					btn.setAttribute("aria-pressed", String(btn.dataset.theme === theme));
 				});
 			}
@@ -365,71 +371,75 @@ const year = new Date().getFullYear();
 				return match ? match[1] : "system";
 			}
 
-			// Initialize - apply stored theme on load
-			const storedTheme = getStoredTheme();
-			setTheme(storedTheme);
-
-			themeBtns.forEach((btn) => {
-				btn.addEventListener("click", () => {
-					setTheme(btn.dataset.theme || "system");
+			// On each page: apply the stored theme and bind its buttons.
+			document.addEventListener("astro:page-load", () => {
+				setTheme(getStoredTheme());
+				themeBtns().forEach((btn) => {
+					btn.addEventListener("click", () => {
+						setTheme(btn.dataset.theme || "system");
+					});
 				});
 			});
 		</script>
 
 		<script>
-			const header = document.querySelector<HTMLElement>("[data-site-header]");
-			const menuButton = header?.querySelector<HTMLButtonElement>(
-				'button[aria-controls="mobile-menu"]',
-			);
-			const menuPanel = header?.querySelector<HTMLElement>("#mobile-menu");
-
-			if (header && menuButton && menuPanel) {
-				const setOpen = (open: boolean) => {
-					menuButton.setAttribute("aria-expanded", String(open));
-					menuPanel.hidden = !open;
-				};
-
-				menuButton.addEventListener("click", () =>
-					setOpen(menuButton.getAttribute("aria-expanded") !== "true"),
+			document.addEventListener("astro:page-load", () => {
+				const page = new AbortController();
+				document.addEventListener("astro:before-swap", () => page.abort(), { once: true });
+				const header = document.querySelector<HTMLElement>("[data-site-header]");
+				const menuButton = header?.querySelector<HTMLButtonElement>(
+					'button[aria-controls="mobile-menu"]',
 				);
+				const menuPanel = header?.querySelector<HTMLElement>("#mobile-menu");
 
-				menuPanel.addEventListener("click", (event) => {
-					if (event.target instanceof Element && event.target.closest("a")) {
-						setOpen(false);
-					}
-				});
+				if (header && menuButton && menuPanel) {
+					const setOpen = (open: boolean) => {
+						menuButton.setAttribute("aria-expanded", String(open));
+						menuPanel.hidden = !open;
+					};
 
-				document.addEventListener("click", (event) => {
-					if (
-						!menuPanel.hidden &&
-						event.target instanceof Node &&
-						!header.contains(event.target)
-					) {
-						setOpen(false);
-					}
-				});
+					menuButton.addEventListener("click", () =>
+						setOpen(menuButton.getAttribute("aria-expanded") !== "true"),
+					);
 
-				document.addEventListener("keydown", (event) => {
-					if (event.key !== "Escape" || menuPanel.hidden) return;
-					setOpen(false);
-					menuButton.focus();
-				});
-
-				header.addEventListener("focusout", (event) => {
-					if (
-						event.relatedTarget instanceof Node &&
-						!header.contains(event.relatedTarget)
-					) {
-						setOpen(false);
-					}
-				});
-
-				window
-					.matchMedia("(max-width: 960px)")
-					.addEventListener("change", (event) => {
-						if (!event.matches) setOpen(false);
+					menuPanel.addEventListener("click", (event) => {
+						if (event.target instanceof Element && event.target.closest("a")) {
+							setOpen(false);
+						}
 					});
-			}
+
+					document.addEventListener("click", (event) => {
+						if (
+							!menuPanel.hidden &&
+							event.target instanceof Node &&
+							!header.contains(event.target)
+						) {
+							setOpen(false);
+						}
+					}, { signal: page.signal });
+
+					document.addEventListener("keydown", (event) => {
+						if (event.key !== "Escape" || menuPanel.hidden) return;
+						setOpen(false);
+						menuButton.focus();
+					}, { signal: page.signal });
+
+					header.addEventListener("focusout", (event) => {
+						if (
+							event.relatedTarget instanceof Node &&
+							!header.contains(event.relatedTarget)
+						) {
+							setOpen(false);
+						}
+					});
+
+					window
+						.matchMedia("(max-width: 960px)")
+						.addEventListener("change", (event) => {
+							if (!event.matches) setOpen(false);
+						}, { signal: page.signal });
+				}
+			});
 		</script>
 	</body>
 </html>

@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import { Font, Picture } from "astro:assets";
 // The preview home, from its accepted design. The full template is being built by the Pinies;
 // until then this page is the theme's home and the rest of the site is EmDash's own template.
@@ -31,6 +32,7 @@ const heroWidths = [800, 1200, 1600, 2400];
 <link rel="canonical" href={new URL("/", Astro.url).href}>
 <Font cssVariable="--font-cormorant-garamond" preload={[{ style: "normal" }]} />
 <Font cssVariable="--font-karla" />
+<ClientRouter />
 </head>
 <body class="home overflow-x-clip leading-natural">
 <!-- The signature: stillness. One full-bleed picture, slowly changing as the morning goes, small words, one action. -->
@@ -59,7 +61,7 @@ const heroWidths = [800, 1200, 1600, 2400];
   <div class="flex items-end gap-4.5 max-md:flex-col max-md:items-start"><PiniesFaces size={50} entrance /><p class="text-small/note text-neutral-400 dark:text-neutral-100">Made by the Pinies in <PinyStudio />, on <a href="https://emdashcms.com/" class="whitespace-nowrap underline decoration-tertiary-600 underline-offset-3 transition-colors hover:decoration-current dark:decoration-neutral-600 dark:hover:decoration-current"><EmDashMark class="me-1 inline-block size-5 align-middle" id="home-emdash" />EmDash</a>.</p></div>
   <div class="text-caption/loose text-neutral-400 dark:text-neutral-100">Photos on Unsplash by <a class="underline decoration-tertiary-600 dark:decoration-neutral-600" href="https://unsplash.com/photos/modern-coffee-shop-interior-with-curved-counter-ZZxmc66SjfM">Keghan Crossland</a>, <a class="underline decoration-tertiary-600 dark:decoration-neutral-600" href="https://unsplash.com/photos/long-wooden-table-with-chairs-in-a-modern-room-K8fPaxVDJyU">Aleksandra Dementeva</a>, <a class="underline decoration-tertiary-600 dark:decoration-neutral-600" href="https://unsplash.com/photos/cup-of-cappuccino-EcWFOYOpkpY">Joe Hepburn</a>, <a class="underline decoration-tertiary-600 dark:decoration-neutral-600" href="https://unsplash.com/photos/a-bunch-of-croissants-that-are-on-a-table-sqkXyyj4WdE">Conor Brown</a>.</div>
 </div></footer>
-<script is:inline>
+<script is:inline data-astro-rerun>
 // The Pinies' entrance: when a row of them comes into view, they play the next of the public site's four, in order,
 // remembered in this browser, never random. Reduced motion, no storage or no script: the Pinies simply stand there.
 (() => {

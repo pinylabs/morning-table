@@ -40,7 +40,7 @@ const hasHero = blocks.some((block) => block._type === "marketing_hero");
 				<>
 					<p class="lead">This page has no blocks yet. Add some in the editor, then publish.</p>
 					<div class="mt-3 flex flex-wrap justify-center gap-2.5">
-						<a href={`/_emdash/admin/content/pages/${page.data.id}`} class="btn btn-lg btn-primary">
+						<a href={`/_emdash/admin/content/pages/${page.data.id}`} data-astro-reload class="btn btn-lg btn-primary">
 							Edit page
 						</a>
 					</div>
